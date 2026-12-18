@@ -29,7 +29,7 @@ Feature: Superadmin creates and federates a brand-new service
   So the deployment, its starter code and its federation module are wired together
 
   Background:
-    Given "superadmin" opens the service-catalog at "/service-catalog/create"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/create"
     And the service-catalog console nav is visible
 
   Scenario: the create wizard opens on the identity step with the ships-dark intro

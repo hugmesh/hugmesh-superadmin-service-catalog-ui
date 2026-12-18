@@ -23,13 +23,13 @@ Feature: superadminGuard — ALLOW superadmin, DENY admin/mod/user
 
   # ── ALLOW ──
   Scenario: a superadmin reaches the Add-a-service view
-    Given "superadmin" opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/add"
     Then the service-catalog console nav is visible
     And the "add" view is shown
     And the service-catalog forbidden screen is not shown
 
   Scenario Outline: a superadmin reaches every management view
-    Given "superadmin" opens the service-catalog at "/service-catalog/<view>"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/<view>"
     Then the "<view>" view is shown
     And the service-catalog forbidden screen is not shown
 
@@ -48,9 +48,9 @@ Feature: superadminGuard — ALLOW superadmin, DENY admin/mod/user
 
     Examples:
       | who   |
-      | admin |
-      | mod   |
-      | user  |
+      | e2e-admin |
+      | e2e-mod   |
+      | e2e-user  |
 
   Scenario Outline: a non-superadmin is denied EVERY management view
     Given "<who>" opens the service-catalog at "/service-catalog/<view>"
@@ -58,15 +58,15 @@ Feature: superadminGuard — ALLOW superadmin, DENY admin/mod/user
 
     Examples:
       | who   | view        |
-      | admin | curation    |
-      | admin | profiles    |
-      | admin | deployments |
-      | mod   | curation    |
-      | user  | deployments |
+      | e2e-admin | curation    |
+      | e2e-admin | profiles    |
+      | e2e-admin | deployments |
+      | e2e-mod   | curation    |
+      | e2e-user  | deployments |
 
   # ── degrade tiers on the forbidden screen ──
   Scenario: a denied admin still gets the read-only own-domain catalog degrade
-    Given "admin" opens the service-catalog at "/service-catalog/curation"
+    Given "e2e-admin" opens the service-catalog at "/service-catalog/curation"
     Then the service-catalog forbidden screen is shown at "/service-catalog/forbidden"
     And the read-only own-domain catalog section is shown
 
@@ -77,5 +77,5 @@ Feature: superadminGuard — ALLOW superadmin, DENY admin/mod/user
 
     Examples:
       | who  |
-      | mod  |
-      | user |
+      | e2e-mod  |
+      | e2e-user |

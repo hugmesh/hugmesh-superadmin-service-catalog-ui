@@ -16,7 +16,7 @@ Feature: Record, provision, and end a deployment across the console tabs
   So the accounting, provisioning, and teardown stay consistent end-to-end
 
   Scenario: a superadmin records with a profile, provisions via GIT, and ends the deployment
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/profiles"
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/profiles"
     When the superadmin creates the app profile "lifecycle-tmpl"
     And the superadmin opens the "deployments" view
     And the superadmin loads the deployments for "acme.test"
