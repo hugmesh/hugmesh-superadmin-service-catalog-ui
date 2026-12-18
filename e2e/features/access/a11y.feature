@@ -19,25 +19,25 @@ Feature: Service Catalog console accessibility
   So I can operate the four-source add flow without a mouse
 
   Scenario: the console nav is an aria-labelled menubar
-    Given "superadmin" opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     Then the console nav has role "menubar"
     And the console nav has an accessible name
 
   Scenario: every nav item is a labelled menuitem
-    Given "superadmin" opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     Then every console nav item has role "menuitem"
     And every console nav item has an accessible name
 
   Scenario: the Add-a-service panels are labelled regions with headings
-    Given "superadmin" opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     Then the add view has a heading "Add a service"
     And the domain field has an associated label
 
   Scenario: the disabled Provision button explains why via helptext
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     And the domain "acme.test" is loaded with recorded deployments
     When the superadmin chooses the first recorded deployment
@@ -45,7 +45,7 @@ Feature: Service Catalog console accessibility
     And the Provision button is described by helptext
 
   Scenario: the builder-gated source options expose their disabled reason
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     And the domain "acme.test" is loaded with recorded deployments
     When the superadmin chooses the first recorded deployment
@@ -53,6 +53,6 @@ Feature: Service Catalog console accessibility
     And each source option has a describing blurb
 
   Scenario: the forbidden screen is announced as an alert
-    Given "user" opens the service-catalog at "/service-catalog/add"
+    Given "e2e-user" opens the service-catalog at "/service-catalog/add"
     Then the service-catalog forbidden screen is shown at "/service-catalog/forbidden"
     And the forbidden screen has role "alert"

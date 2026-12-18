@@ -21,17 +21,17 @@ Feature: Curation offer/withdraw propagates to the offered domain's admin only
   So the two-tier offered-catalog surface is correct and brand-isolated
 
   Scenario: a superadmin's offer reaches the acme.test admin but not the beta.test admin
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/curation"
-    And "superadmin" loads the curation catalog for "acme.test"
-    And "superadmin" offers "owncast" to "acme.test"
-    And "superadmin" offers "forum" to "acme.test"
-    And "superadmin" withdraws "forum" from "acme.test"
-    Then "superadmin" sees "owncast" in the offered catalog for "acme.test"
-    And "superadmin" does not see "forum" in the offered catalog for "acme.test"
-    When "admin" signs in a second session and opens the service-catalog at "/service-catalog/curation"
-    Then "admin" lands on the read-only forbidden catalog
-    And "admin" sees "owncast" in their read-only domain catalog
-    And "admin" does not see "forum" in their read-only domain catalog
-    When "admin-beta" signs in a second session and opens the service-catalog at "/service-catalog/curation"
-    Then "admin-beta" lands on the read-only forbidden catalog
-    And "admin-beta" does not see "owncast" in their read-only domain catalog
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/curation"
+    And "e2e-superadmin" loads the curation catalog for "acme.test"
+    And "e2e-superadmin" offers "owncast" to "acme.test"
+    And "e2e-superadmin" offers "forum" to "acme.test"
+    And "e2e-superadmin" withdraws "forum" from "acme.test"
+    Then "e2e-superadmin" sees "owncast" in the offered catalog for "acme.test"
+    And "e2e-superadmin" does not see "forum" in the offered catalog for "acme.test"
+    When "e2e-admin" signs in a second session and opens the service-catalog at "/service-catalog/curation"
+    Then "e2e-admin" lands on the read-only forbidden catalog
+    And "e2e-admin" sees "owncast" in their read-only domain catalog
+    And "e2e-admin" does not see "forum" in their read-only domain catalog
+    When "e2e-tenant2-admin" signs in a second session and opens the service-catalog at "/service-catalog/curation"
+    Then "e2e-tenant2-admin" lands on the read-only forbidden catalog
+    And "e2e-tenant2-admin" does not see "owncast" in their read-only domain catalog
