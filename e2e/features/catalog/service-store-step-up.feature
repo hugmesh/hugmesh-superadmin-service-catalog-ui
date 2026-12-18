@@ -36,47 +36,47 @@ Feature: Service Catalog offer and provision pause on the step-up contract
   So a gated write is never silently dropped, never silently applied, and a role denial never masquerades as a step-up prompt
 
   Scenario: a superadmin's offer is paused by the step-up signal and nothing is offered
-    Given "superadmin" opens the service-catalog at "/service-catalog/curation"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/curation"
     And the admin-bff serves an empty curation catalog for "acme.test"
     And the admin-bff will refuse the next offer to "acme.test" demanding a step-up
-    When "superadmin" loads the curation catalog for "acme.test"
-    And "superadmin" submits an offer of "owncast"
-    Then "superadmin" is shown the "service-catalog-curation-stepup" step-up challenge for "Offering “owncast” to acme.test"
-    And no curation success notice is shown to "superadmin"
+    When "e2e-superadmin" loads the curation catalog for "acme.test"
+    And "e2e-superadmin" submits an offer of "owncast"
+    Then "e2e-superadmin" is shown the "service-catalog-curation-stepup" step-up challenge for "Offering “owncast” to acme.test"
+    And no curation success notice is shown to "e2e-superadmin"
     And the offer to "acme.test" has been sent 1 time
 
   Scenario: confirming the challenge re-sends the identical offer once, carrying the token
-    Given "superadmin" opens the service-catalog at "/service-catalog/curation"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/curation"
     And the admin-bff serves an empty curation catalog for "acme.test"
     And the admin-bff will refuse the next offer to "acme.test" demanding a step-up
-    When "superadmin" loads the curation catalog for "acme.test"
-    And "superadmin" submits an offer of "owncast"
-    And "superadmin" confirms the "service-catalog-curation-stepup" challenge with the token "e2e-step-up-token"
+    When "e2e-superadmin" loads the curation catalog for "acme.test"
+    And "e2e-superadmin" submits an offer of "owncast"
+    And "e2e-superadmin" confirms the "service-catalog-curation-stepup" challenge with the token "e2e-step-up-token"
     Then the offer to "acme.test" has been sent 2 times
     And the retried offer to "acme.test" carried the token "e2e-step-up-token" and the identical body
-    And "superadmin" sees the curation notice "Offered “owncast” to acme.test."
+    And "e2e-superadmin" sees the curation notice "Offered “owncast” to acme.test."
 
   Scenario: cancelling the challenge reports the offer as not performed
-    Given "superadmin" opens the service-catalog at "/service-catalog/curation"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/curation"
     And the admin-bff serves an empty curation catalog for "acme.test"
     And the admin-bff will refuse the next offer to "acme.test" demanding a step-up
-    When "superadmin" loads the curation catalog for "acme.test"
-    And "superadmin" submits an offer of "owncast"
-    And "superadmin" cancels the "service-catalog-curation-stepup" challenge
-    Then "superadmin" sees the curation error "Step-up cancelled — “owncast” was not offered."
+    When "e2e-superadmin" loads the curation catalog for "acme.test"
+    And "e2e-superadmin" submits an offer of "owncast"
+    And "e2e-superadmin" cancels the "service-catalog-curation-stepup" challenge
+    Then "e2e-superadmin" sees the curation error "Step-up cancelled — “owncast” was not offered."
     And the offer to "acme.test" has been sent 1 time
 
   Scenario: a bare 403 on an offer is the role denial and never offers the challenge
-    Given "superadmin" opens the service-catalog at "/service-catalog/curation"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/curation"
     And the admin-bff serves an empty curation catalog for "acme.test"
     And the admin-bff will refuse the next offer to "acme.test" with a bare 403
-    When "superadmin" loads the curation catalog for "acme.test"
-    And "superadmin" submits an offer of "owncast"
-    Then "superadmin" sees the curation error "The server denied this action — superadmin is required to curate the catalog."
-    And "superadmin" is not shown the "service-catalog-curation-stepup" step-up challenge
+    When "e2e-superadmin" loads the curation catalog for "acme.test"
+    And "e2e-superadmin" submits an offer of "owncast"
+    Then "e2e-superadmin" sees the curation error "The server denied this action — superadmin is required to curate the catalog."
+    And "e2e-superadmin" is not shown the "service-catalog-curation-stepup" step-up challenge
 
   Scenario: a superadmin's provision is paused, then retried once with the token and the same snapshot
-    Given "superadmin" opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/add"
     And the admin-bff serves one recorded "owncast" deployment for "acme.test"
     And the admin-bff will refuse the next provision in "acme.test" demanding a step-up
     And the domain "acme.test" is loaded with recorded deployments
@@ -84,15 +84,15 @@ Feature: Service Catalog offer and provision pause on the step-up contract
     And the superadmin picks the "GIT" source
     And the superadmin enters the repository URL "https://git.acme.test/catalog/owncast.git"
     And the superadmin provisions the service
-    Then "superadmin" is shown the "service-catalog-add-stepup" step-up challenge for "Provisioning “owncast” in acme.test"
+    Then "e2e-superadmin" is shown the "service-catalog-add-stepup" step-up challenge for "Provisioning “owncast” in acme.test"
     And the provision in "acme.test" has been sent 1 time
-    When "superadmin" confirms the "service-catalog-add-stepup" challenge with the token "e2e-step-up-token"
+    When "e2e-superadmin" confirms the "service-catalog-add-stepup" challenge with the token "e2e-step-up-token"
     Then the provision in "acme.test" has been sent 2 times
     And the retried provision in "acme.test" carried the token "e2e-step-up-token" and the identical body
     And a provision success notice is shown
 
   Scenario: cancelling the provision challenge reports the service as not provisioned
-    Given "superadmin" opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/add"
     And the admin-bff serves one recorded "owncast" deployment for "acme.test"
     And the admin-bff will refuse the next provision in "acme.test" demanding a step-up
     And the domain "acme.test" is loaded with recorded deployments
@@ -100,21 +100,21 @@ Feature: Service Catalog offer and provision pause on the step-up contract
     And the superadmin picks the "GIT" source
     And the superadmin enters the repository URL "https://git.acme.test/catalog/owncast.git"
     And the superadmin provisions the service
-    And "superadmin" cancels the "service-catalog-add-stepup" challenge
-    Then "superadmin" sees the add-service error "Step-up cancelled — the service was not provisioned."
+    And "e2e-superadmin" cancels the "service-catalog-add-stepup" challenge
+    Then "e2e-superadmin" sees the add-service error "Step-up cancelled — the service was not provisioned."
     And the provision in "acme.test" has been sent 1 time
 
   Scenario: a domain admin's offer is a role refusal that carries no step-up signal
-    Given "admin" signs in and opens the service-catalog at "/service-catalog/curation"
-    When "admin" POSTs to "/bff/superadmin/service-store/acme.test/offer" capturing the step-up signal with body:
+    Given "e2e-admin" signs in and opens the service-catalog at "/service-catalog/curation"
+    When "e2e-admin" POSTs to "/bff/superadmin/service-store/acme.test/offer" capturing the step-up signal with body:
       """
       {"serviceKey":"owncast"}
       """
     Then the captured response was a 403 without any step-up signal
 
   Scenario: a domain admin's provision is a role refusal that carries no step-up signal
-    Given "admin" signs in and opens the service-catalog at "/service-catalog/add"
-    When "admin" POSTs to "/bff/superadmin/service-store/acme.test/deployments/e2e-deny-probe/provision" capturing the step-up signal with body:
+    Given "e2e-admin" signs in and opens the service-catalog at "/service-catalog/add"
+    When "e2e-admin" POSTs to "/bff/superadmin/service-store/acme.test/deployments/e2e-deny-probe/provision" capturing the step-up signal with body:
       """
       {"sourceKind":"GIT","repoUrl":"https://git.acme.test/catalog/owncast.git","path":null,"targetRevision":null}
       """

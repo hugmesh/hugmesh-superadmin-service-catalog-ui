@@ -37,13 +37,13 @@ Feature: Superadmin adds a service via the four sources
   So the per-service role + route-access rule are wired and ArgoCD picks it up
 
   Scenario: the add view explains the ships-dark effector before any provision
-    Given "superadmin" opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     Then the ships-dark effector note is shown
     And the "add" view is shown
 
   Scenario: add a service via the SELECT (catalog) source
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     And the domain "acme.test" is loaded with recorded deployments
     When the superadmin chooses the first recorded deployment
@@ -54,7 +54,7 @@ Feature: Superadmin adds a service via the four sources
     And the deployment list reflects the applied propagation state
 
   Scenario: add a service via the GIT source with a path and revision
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     And the domain "acme.test" is loaded with recorded deployments
     When the superadmin chooses the first recorded deployment
@@ -66,7 +66,7 @@ Feature: Superadmin adds a service via the four sources
     Then a provision success notice is shown
 
   Scenario: the DOCKERFILE and ZIP sources are offered but DISABLED (ships dark)
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     And the domain "acme.test" is loaded with recorded deployments
     When the superadmin chooses the first recorded deployment
@@ -75,7 +75,7 @@ Feature: Superadmin adds a service via the four sources
     And the Provision button is disabled until a live source and repo URL are chosen
 
   Scenario: provisioning is blocked until a deployment, a live source, and a repo URL are present
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/add"
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/add"
     And the service-catalog console nav is visible
     And the domain "acme.test" is loaded with recorded deployments
     Then the Provision button is disabled until a live source and repo URL are chosen

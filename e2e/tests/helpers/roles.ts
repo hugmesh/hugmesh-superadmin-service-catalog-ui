@@ -15,13 +15,13 @@ import { Browser, BrowserContext, Page, expect } from '@playwright/test';
  * round-trip, no federation login bundle.
  *
  * The `kind` tag drives which gating assertions run:
- *  - `superadmin` — canManageStore() true: sees the full nav (Add / Curation /
+ *  - `e2e-superadmin` — canManageStore() true: sees the full nav (Add / Curation /
  *                   App profiles / Deployments) and reaches /service-catalog/add.
- *  - `admin`      — canManageStore() false, canReadOwnCatalog() true: bounced to
+ *  - `e2e-admin`      — canManageStore() false, canReadOwnCatalog() true: bounced to
  *                   /service-catalog/forbidden, but the read-only "my domain's offered
  *                   catalog" degrade section renders.
- *  - `mod`        — bounced to /service-catalog/forbidden, NO catalog degrade.
- *  - `user`       — bounced to /service-catalog/forbidden, NO catalog degrade.
+ *  - `e2e-mod`        — bounced to /service-catalog/forbidden, NO catalog degrade.
+ *  - `e2e-user`       — bounced to /service-catalog/forbidden, NO catalog degrade.
  */
 export interface SeedUser {
   username: string;
@@ -43,30 +43,30 @@ export interface SeedUser {
 
 export const SEED_USERS: SeedUser[] = [
   // The privileged operator — the whole console is theirs.
-  { username: 'superadmin', roles: ['user', 'admin', 'superadmin'], kind: 'superadmin', domain: 'acme.test', passwordEnv: 'E2E_SUPERADMIN_PASSWORD' },
+  { username: 'e2e-superadmin', roles: ['user', 'admin', 'superadmin'], kind: 'superadmin', domain: 'acme.test', passwordEnv: 'E2E_SUPERADMIN_PASSWORD' },
 
   // A second superadmin on a DIFFERENT brand — cross-tenant isolation: a
   // superadmin acting on their own platform must not silently leak another
   // brand's recorded deployments into the view. Also drives the two-superadmin
   // concurrent-mutation scenario (a second context ends a row the first is on).
-  { username: 'superadmin-beta', roles: ['user', 'admin', 'superadmin'], kind: 'superadmin', domain: 'beta.test', passwordEnv: 'E2E_SUPERADMIN_BETA_PASSWORD' },
+  { username: 'e2e-tenant2-superadmin', roles: ['user', 'admin', 'superadmin'], kind: 'superadmin', domain: 'beta.test', passwordEnv: 'E2E_TENANT2_SUPERADMIN_PASSWORD' },
 
   // Domain admin (acme.test) — DENY at the superadminGuard, but the forbidden
   // screen offers the read-only own-domain catalog degrade (canReadOwnCatalog).
   // The two-tier /bff/admin/service-store read is scoped to THIS admin's own
   // issuer-derived domain, so it sees only what a superadmin offered to acme.test.
-  { username: 'admin', roles: ['user', 'admin'], kind: 'admin', domain: 'acme.test', passwordEnv: 'E2E_ADMIN_PASSWORD' },
+  { username: 'e2e-admin', roles: ['user', 'admin'], kind: 'admin', domain: 'acme.test', passwordEnv: 'E2E_ADMIN_PASSWORD' },
 
   // Domain admin on a DIFFERENT brand (beta.test) — the cross-user visibility
   // matrix: a service offered to acme.test must NEVER surface in this admin's
   // own-domain catalog. Mirrors admin-ui's admin-domain-a / admin-domain-b split.
-  { username: 'admin-beta', roles: ['user', 'admin'], kind: 'admin', domain: 'beta.test', passwordEnv: 'E2E_ADMIN_BETA_PASSWORD' },
+  { username: 'e2e-tenant2-admin', roles: ['user', 'admin'], kind: 'admin', domain: 'beta.test', passwordEnv: 'E2E_TENANT2_ADMIN_PASSWORD' },
 
   // Mod — DENY, and NO catalog degrade (canReadOwnCatalog is false).
-  { username: 'mod', roles: ['user', 'mod'], kind: 'mod', domain: 'acme.test', passwordEnv: 'E2E_MOD_PASSWORD' },
+  { username: 'e2e-mod', roles: ['user', 'mod'], kind: 'mod', domain: 'acme.test', passwordEnv: 'E2E_MOD_PASSWORD' },
 
   // Plain user — DENY, no degrade.
-  { username: 'user', roles: ['user'], kind: 'user', domain: 'acme.test', passwordEnv: 'E2E_USER_PASSWORD' },
+  { username: 'e2e-user', roles: ['user'], kind: 'user', domain: 'acme.test', passwordEnv: 'E2E_USER_PASSWORD' },
 ];
 
 /** localStorage key the SessionService persists the session under. */

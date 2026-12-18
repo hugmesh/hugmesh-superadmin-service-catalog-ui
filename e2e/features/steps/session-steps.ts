@@ -19,7 +19,7 @@ import { pageRegistry } from './_registry';
 // the later in-console navigation must preserve the downgraded session the second
 // tab wrote, so the guard actually sees the revoked role.
 Given('the superadmin session is seeded and the service-catalog opens at {string}', async ({ page, user }, route: string) => {
-  const blob = JSON.stringify(sessionFor(user('superadmin')));
+  const blob = JSON.stringify(sessionFor(user('e2e-superadmin')));
   await page.addInitScript(
     ([key, value]) => {
       if (!window.localStorage.getItem(key)) window.localStorage.setItem(key, value);
@@ -27,7 +27,7 @@ Given('the superadmin session is seeded and the service-catalog opens at {string
     [SESSION_KEY, blob] as const,
   );
   await page.goto(route, { waitUntil: 'domcontentloaded' });
-  pageRegistry.set('superadmin', page);
+  pageRegistry.set('e2e-superadmin', page);
 });
 
 When('a second tab rewrites the session to roles {string}', async ({ page }, rolesCsv: string) => {

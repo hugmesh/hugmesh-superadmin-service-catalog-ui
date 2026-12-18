@@ -16,7 +16,7 @@ Feature: App-profile CRUD and the profile-to-deployments dropdown data flow
   So deployments can reference a valid template by name
 
   Background:
-    Given "superadmin" signs in and opens the service-catalog at "/service-catalog/profiles"
+    Given "e2e-superadmin" signs in and opens the service-catalog at "/service-catalog/profiles"
 
   Scenario: create a profile, see it in the dropdown, reject a duplicate, delete it
     When the superadmin creates the app profile "small-postgres"
