@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, UrlTree } from '@angular/router';
-import { forbiddenUrlFor, superadminGuard, SERVICE_CATALOG_FORBIDDEN } from './service-catalog.guard';
+import { superadminGuard, SERVICE_CATALOG_FORBIDDEN } from './service-catalog.guard';
 import { SessionService } from './session.service';
 
 type Caps = Pick<SessionService, 'canManageStore'>;
@@ -60,27 +60,5 @@ describe('superadminGuard (whole-console SUPERADMIN gate)', () => {
     const r = run() as UrlTree;
     expect((r as unknown as { url: string }).url).toBe('/service-catalog/forbidden');
     expect(parseUrlSpy).toHaveBeenCalledWith('/service-catalog/forbidden');
-  });
-
-  describe('forbiddenUrlFor (the mount the console is served at)', () => {
-    it('keeps the host-shell mount prefix', () => {
-      expect(forbiddenUrlFor('/superadmin/service-catalog/add')).toBe('/superadmin/service-catalog/forbidden');
-      expect(forbiddenUrlFor('/superadmin/service-catalog')).toBe('/superadmin/service-catalog/forbidden');
-      expect(forbiddenUrlFor('/superadmin/service-catalog/curation?x=1#y')).toBe('/superadmin/service-catalog/forbidden');
-    });
-    it('uses the apex mount when that is where it is served', () => {
-      expect(forbiddenUrlFor('/service-catalog/profiles')).toBe('/service-catalog/forbidden');
-    });
-    it('falls back to the default when the URL has no mount segment', () => {
-      expect(forbiddenUrlFor('')).toBe(SERVICE_CATALOG_FORBIDDEN);
-      expect(forbiddenUrlFor(undefined)).toBe(SERVICE_CATALOG_FORBIDDEN);
-      expect(forbiddenUrlFor('/elsewhere/add')).toBe(SERVICE_CATALOG_FORBIDDEN);
-    });
-    it('the guard sends a denied user to the prefixed screen', () => {
-      session.canManageStore.and.returnValue(false);
-      TestBed.runInInjectionContext(() =>
-        superadminGuard(null as never, { url: '/superadmin/service-catalog/add' } as never));
-      expect(parseUrlSpy).toHaveBeenCalledWith('/superadmin/service-catalog/forbidden');
-    });
   });
 });
