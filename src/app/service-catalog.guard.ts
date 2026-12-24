@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn, Router, RouterStateSnapshot } from '@angular/router';
 import { SessionService } from './session.service';
 
 /**
@@ -29,8 +29,22 @@ import { SessionService } from './session.service';
  *  route here (NOT '/forbidden', NOT '/login'). */
 export const SERVICE_CATALOG_FORBIDDEN = '/service-catalog/forbidden';
 
-export const superadminGuard: CanActivateFn = () => {
+/**
+ * The forbidden screen under the mount the console is ACTUALLY served at. The host-shell mounts
+ * this remote at /superadmin/service-catalog (the descriptor's mountAt is /service-catalog on
+ * other hosts), so a hard-coded '/service-catalog/forbidden' leaves the console. The attempted
+ * URL carries the real prefix: '/superadmin/service-catalog/add' -> '/superadmin/service-catalog/forbidden'.
+ * When the URL does not contain the mount segment (a bare test state), the default is used.
+ */
+export function forbiddenUrlFor(attempted: string | null | undefined): string {
+  const url = (attempted ?? '').split(/[?#]/)[0];
+  const seg = '/service-catalog';
+  const at = url.indexOf(seg + '/') >= 0 ? url.indexOf(seg + '/') : (url.endsWith(seg) ? url.length - seg.length : -1);
+  return at < 0 ? SERVICE_CATALOG_FORBIDDEN : url.slice(0, at + seg.length) + '/forbidden';
+}
+
+export const superadminGuard: CanActivateFn = (_route, state?: RouterStateSnapshot) => {
   const session = inject(SessionService);
   const router = inject(Router);
-  return session.canManageStore() ? true : router.parseUrl(SERVICE_CATALOG_FORBIDDEN);
+  return session.canManageStore() ? true : router.parseUrl(forbiddenUrlFor(state?.url));
 };
